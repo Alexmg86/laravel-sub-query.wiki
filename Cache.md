@@ -10,7 +10,8 @@ Rememberable is an Eloquent trait for Laravel that adds `remember()` query metho
 // Get a the first user's posts and remember them for a day.
 Invoice::withSum('items:price')->remember(now()->addDay())->posts()->get();
 
-// You can also pass the number of seconds if you like (before Laravel 5.8 this will be interpreted as minutes).
+// You can also pass the number of seconds if you like
+// (before Laravel 5.8 this will be interpreted as minutes).
 Invoice::withSum('items:price')->remember(60 * 60 * 24)->get();
 ```
 It works by simply remembering the SQL query that was used and storing the result. If the same query is attempted while the cache is persisted it will be retrieved from the store instead of hitting your database again.
