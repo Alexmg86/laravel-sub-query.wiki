@@ -7,8 +7,8 @@ For my package, I used this [repository](https://github.com/dwightwatson/remembe
 
 Rememberable is an Eloquent trait for Laravel that adds `remember()` query methods. This makes it super easy to cache your query results for an adjustable amount of time.
 ```php
-// Get a the first user's posts and remember them for a day.
-Invoice::withSum('items:price')->remember(now()->addDay())->posts()->get();
+// Get a the invoices and remember them for a day.
+Invoice::withSum('items:price')->remember(now()->addDay())->get();
 
 // You can also pass the number of seconds if you like
 // (before Laravel 5.8 this will be interpreted as minutes).
@@ -21,7 +21,7 @@ It works by simply remembering the SQL query that was used and storing the resul
 Using the remember method is super simple. Just pass the number of seconds you want to store the result of that query in the cache for, and whenever the same query is called within that time frame the result will be pulled from the cache, rather than from the database again.
 
 ```php
-// Remember the number of users for an hour.
+// Remember the number of invoices for an hour.
 $invoices = Invoice::withSum('items:price')->remember(60 * 60)->count();
 ```
 
