@@ -3,9 +3,9 @@
 For my package, I used this [repository](https://github.com/dwightwatson/rememberable)
 
 
-## Why is this package needed?
+## Why is this needed?
 
-Rememberable is an Eloquent trait for Laravel that adds `remember()` query methods. This makes it super easy to cache your query results for an adjustable amount of time.
+This Eloquent trait for Laravel that adds `remember()` query methods. This makes it super easy to cache your query results for an adjustable amount of time.
 ```php
 // Get a the invoices and remember them for a day.
 Invoice::withSum('items:price')->remember(now()->addDay())->get();
