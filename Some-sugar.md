@@ -18,7 +18,7 @@ Invoice::likeRight('name', 'foo')->get();
 ### casting
 
 Imagine that you have a field in the database in the format of a string, and you need to sort by it like number. Of course you will cast it.   
-Some types for exaple date, datetime, time, char, signed, unsigned, binary.
+Some types for example: date, datetime, time, char, signed, unsigned, binary.
 
 ```php
 Invoice::castColumn('name', 'signed')->orderBy('name')->get();
