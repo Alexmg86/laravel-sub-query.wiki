@@ -93,6 +93,19 @@ $invoices->loadOneLatest(['items' => function ($query) {
 ```
 You can use this with relation types hasMany, belongsToMany and hasManyThrough.
 
+### Working with columns
+
+To add or multiply the required columns use this method:
+```php
+$items = Item::withMath(['invoice_id', 'price'])->get();
+echo $items[0]->sum_invoice_id_price;
+```
+Columns will be summed by default, you can choose one of the options `+`, `-`, `*`, `/` and set a new name.
+```php
+$items = Item::withMath(['invoice_id', 'price', 'price2'], '*', 'new_column')->get();
+echo $items[0]->new_column;
+```
+
 ### Limit relations
 
 If you want to load related model with limit, simply use the following method:
