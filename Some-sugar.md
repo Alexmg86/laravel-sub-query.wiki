@@ -27,3 +27,10 @@ or multiple
 ```php
 Invoice::castColumn(['name' => 'signed', 'name2' => 'signed'])->orderBy('name')->get();
 ```
+### force index
+
+If you have indexes on the table, then you can use force index.
+
+```php
+Invoice::forceIndex('name')->orderBy('name')->get();
+```
